@@ -185,8 +185,9 @@ remain appropriate for proportional sizing; unitless ratios and SVG geometry are
 not spacing lengths. Do not use `clamp()` or fluid viewport-based sizing.
 
 Base styles cover small screens, including 320px. Prefer changes only above
-600px (37.5rem), 768px (48rem), and 1200px (75rem). The optional thresholds are
-480px (30rem), 960px (60rem), and 1600px (100rem), used only when needed.
+600px, 768px, and 1200px. The optional thresholds are 480px, 960px, and 1600px,
+used only when needed. Always use pixels for media-query thresholds; retain rem
+for layout dimensions, spacing, and typography.
 Header and footer backgrounds span the viewport; their centered content is capped
 at 100rem (1600px), including padding. The reference sizes assume default browser
 font settings; rem sizing still respects the visitor's font preference.
