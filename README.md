@@ -1,13 +1,12 @@
 # NicholasByDesign
 
-A framework-free site using plain HTML, CSS, and JavaScript. The page is an
-intentionally blank canvas for a handcrafted v2.
+A framework-free site using plain HTML, CSS, and JavaScript. The page contains a display-only header above a blank canvas for a handcrafted v2.
 
 ## V2 starting point
 
-The site is intentionally blank while a handcrafted v2 is developed. The previous
+The page body remains blank beneath the header while a handcrafted v2 is developed. The previous
 hero, navigation, footer, wireframe, contact form, section markup, animations, and
-presentation styles have been removed. No reference layout has been recreated.
+presentation styles have been removed. The header follows the reference; other sections have not been recreated.
 
 The visual foundation comes from [Miguel Recio](https://miguelrecio.es/).
 `styles/styles.css` contains the extracted light and dark palette tokens, the theme
@@ -48,14 +47,36 @@ Fontshare CSS API; Inter is its fallback.
 
 ## Directory guide
 
-- `index.html`: Blank page shell with search and social metadata.
+- `index.html`: Page shell, search/social metadata, and slotted header navigation.
 - `styles/reset.css`: Browser reset, loaded before the theme.
 - `styles/styles.css`: Fonts, palette, preserved variables, and base body styles.
 - `scripts/main.js`: Browser JavaScript entry point, ready for future interactions.
-- `components/`: Reserved for reusable HTML fragments or JavaScript components.
+- `components/site-header.js`: Native header web component with an open Shadow DOM.
+- `styles/site-header.css`: Responsive BEM styling for the header.
 - `public/`: Icons, social preview image, crawler files, and other static assets.
 - `tools/`: Small Node.js scripts for local preview and copying the publish files.
 - `dist/`: Generated static site output, excluded from Git.
+
+## Header component
+
+`<site-header>` exposes exactly three named slots: `work`, `about`, and `contact`.
+Supply one `.site-header__nav-link` anchor per slot in `index.html`. The current
+anchors have no destinations and use `aria-disabled="true"`. Brand, availability,
+Menu, and the sun/moon control are internal to the component.
+
+The header displays **NICHOLASBYDESIGN** and **AVAILABLE FOR WORK**. All controls
+are display-only: navigation has no destinations, and Menu/theme buttons are
+natively disabled. There are no click handlers, theme changes, menus, animations,
+or persistent state. The theme control is always the rightmost element.
+
+Below 768px the availability badge is hidden. Below 1024px the navigation is
+hidden and a disabled Menu control is shown. The fixed header is 64px tall on
+smaller screens and 88px from 1024px. The rest of the page remains empty.
+
+A deferred classic script registers the component before the browser entry point.
+The Shadow DOM loads the shared reset and header stylesheet; fonts and palette
+variables inherit from the document. This also supports opening `index.html`
+directly without a module server.
 
 ## Run locally
 
@@ -102,5 +123,7 @@ CMS connection, or client framework is required.
 
 Follow `AGENTS.md`: JavaScript with file/function JSDoc, snake_case locals, object
 parameters, BEM classes, mobile-first CSS, and the prescribed CSS property order.
+Place each selector’s media queries immediately below its base rule in ascending
+breakpoint order; do not group unrelated selectors into shared breakpoint blocks.
 Use the checked-in Prettier and EditorConfig settings. VS Code format-on-save is
 configured; dependencies, build output, and the lockfile are excluded from formatting.

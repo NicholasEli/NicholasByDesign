@@ -43,7 +43,7 @@ Separate applicable import groups with a blank line:
   8. `overflow`
   9. `transition`
   10. `animation`
-- Keep media queries after the base declaration they modify.
+- Place each selector’s media queries immediately after its base rule, before the next selector. Keep breakpoints in ascending order within that selector’s group. Do not combine unrelated selectors into shared breakpoint blocks at the end of a stylesheet.
 - Prefer flexbox unless another layout pattern is clearly better suited.
 
 ## Formatting and Generated Files
