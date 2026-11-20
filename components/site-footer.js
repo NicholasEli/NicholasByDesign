@@ -39,6 +39,10 @@ class SiteFooter extends HTMLElement {
               </li>
             </ul>
           </div>
+          <div class="site-footer__contact">
+            <span class="site-footer__label">Based in</span>
+            <span class="site-footer__location">Vancouver, Washington</span>
+          </div>
         </div>
         <nav class="site-footer__nav" aria-label="Footer navigation">
           <slot name="work"></slot>

@@ -88,10 +88,10 @@ uses the same Shadow DOM, shared reset, and deferred classic-script approach as
 the header. All selectors use BEM; media queries follow each selector's base rule.
 
 The dark footer contains `nicholasbydesign@gmail.com`, LinkedIn and GitHub icons,
-and Work/About/Contact navigation. It ends immediately after navigation, without
+then **Based in / Vancouver, Washington**, and Work/About/Contact navigation. It ends immediately after navigation, without
 the reference's large callout, booking column, awards, newsletter, legal controls,
-copyright, or wordmark. Email and social rows stack through 768px and sit side by
-side above 768px. The footer stays at the bottom through normal flex layout.
+copyright, or wordmark. Contact groups stack through 768px and sit side by
+side above 768px, wrapping when needed. The footer stays at the bottom through normal flex layout.
 
 Everything remains display-only. Navigation and social anchors have no `href`
 and are marked unavailable. Social destinations are retained as inert

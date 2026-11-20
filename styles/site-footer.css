@@ -46,6 +46,7 @@
 @media (width > 48rem) {
   .site-footer__contacts {
     flex-direction: row;
+    flex-wrap: wrap;
     gap: 5rem;
   }
 }
@@ -67,7 +68,8 @@
   text-transform: uppercase;
 }
 
-.site-footer__email {
+.site-footer__email,
+.site-footer__location {
   font-family: var(--font-body);
   font-size: 1.25rem;
   font-weight: 600;
