@@ -1,12 +1,12 @@
 # NicholasByDesign
 
-A framework-free site using plain HTML, CSS, and JavaScript. The page contains a display-only header above a blank canvas for a handcrafted v2.
+A framework-free site using plain HTML, CSS, and JavaScript. The page contains a display-only header and footer surrounding a blank canvas for a handcrafted v2.
 
 ## V2 starting point
 
-The page body remains blank beneath the header while a handcrafted v2 is developed. The previous
+The main page content remains blank between the header and footer while a handcrafted v2 is developed. The previous
 hero, navigation, footer, wireframe, contact form, section markup, animations, and
-presentation styles have been removed. The header follows the reference; other sections have not been recreated.
+presentation styles have been removed. The header and footer follow the reference; other sections have not been recreated.
 
 The visual foundation comes from [Miguel Recio](https://miguelrecio.es/).
 `styles/styles.css` contains the extracted light and dark palette tokens, the theme
@@ -53,6 +53,8 @@ Fontshare CSS API; Inter is its fallback.
 - `scripts/main.js`: Browser JavaScript entry point, ready for future interactions.
 - `components/site-header.js`: Native header web component with an open Shadow DOM.
 - `styles/site-header.css`: Responsive BEM styling for the header.
+- `components/site-footer.js`: Native footer web component with an open Shadow DOM.
+- `styles/site-footer.css`: Dark contact row and slotted footer navigation.
 - `public/`: Icons, social preview image, crawler files, and other static assets.
 - `tools/`: Small Node.js scripts for local preview and copying the publish files.
 - `dist/`: Generated static site output, excluded from Git.
@@ -69,14 +71,37 @@ are display-only: navigation has no destinations, and Menu/theme buttons are
 natively disabled. There are no click handlers, theme changes, menus, animations,
 or persistent state. The theme control is always the rightmost element.
 
-Below 768px the availability badge is hidden. Below 1024px the navigation is
-hidden and a disabled Menu control is shown. The fixed header is 64px tall on
-smaller screens and 88px from 1024px. The rest of the page remains empty.
+The availability badge appears above 768px. Navigation replaces the disabled
+Menu control above 1200px. The fixed header is 4rem tall on smaller screens and
+5.5rem above 1200px. The main content remains empty.
 
 A deferred classic script registers the component before the browser entry point.
 The Shadow DOM loads the shared reset and header stylesheet; fonts and palette
 variables inherit from the document. This also supports opening `index.html`
 directly without a module server.
+
+## Footer component
+
+`<site-footer>` exposes exactly three named slots: `work`, `about`, and `contact`.
+Supply one `.site-footer__nav-link` anchor per slot in `index.html`. The footer
+uses the same Shadow DOM, shared reset, and deferred classic-script approach as
+the header. All selectors use BEM; media queries follow each selector's base rule.
+
+The dark footer contains `nicholasbydesign@gmail.com`, LinkedIn and GitHub icons,
+and Work/About/Contact navigation. It ends immediately after navigation, without
+the reference's large callout, booking column, awards, newsletter, legal controls,
+copyright, or wordmark. Email and social rows stack through 768px and sit side by
+side above 768px. The footer stays at the bottom through normal flex layout.
+
+Everything remains display-only. Navigation and social anchors have no `href`
+and are marked unavailable. Social destinations are retained as inert
+`data-destination` attributes for future activation:
+
+- LinkedIn: https://www.linkedin.com/in/nicholasbydesign/
+- GitHub: https://github.com/NicholasEli/
+
+Social icon paths use Bootstrap Icons; their MIT license remains in
+`public/licenses/bootstrap-icons.txt`.
 
 ## Run locally
 
@@ -125,5 +150,17 @@ Follow `AGENTS.md`: JavaScript with file/function JSDoc, snake_case locals, obje
 parameters, BEM classes, mobile-first CSS, and the prescribed CSS property order.
 Place each selector’s media queries immediately below its base rule in ascending
 breakpoint order; do not group unrelated selectors into shared breakpoint blocks.
+Use a 16px reference scale with a 100% root font size. CSS lengths use multiples
+of 0.25rem, including font sizes, spacing, dimensions, and borders. Percentages
+remain appropriate for proportional sizing; unitless ratios and SVG geometry are
+not spacing lengths. Do not use `clamp()` or fluid viewport-based sizing.
+
+Base styles cover small screens, including 320px. Prefer changes only above
+600px (37.5rem), 768px (48rem), and 1200px (75rem). The optional thresholds are
+480px (30rem), 960px (60rem), and 1600px (100rem), used only when needed.
+Header and footer backgrounds span the viewport; their centered content is capped
+at 100rem (1600px), including padding. The reference sizes assume default browser
+font settings; rem sizing still respects the visitor's font preference.
+
 Use the checked-in Prettier and EditorConfig settings. VS Code format-on-save is
 configured; dependencies, build output, and the lockfile are excluded from formatting.

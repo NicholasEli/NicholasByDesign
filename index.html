@@ -47,6 +47,7 @@
     <link rel="stylesheet" href="./styles/reset.css" />
     <link rel="stylesheet" href="./styles/styles.css" />
     <script src="./components/site-header.js" defer></script>
+    <script src="./components/site-footer.js" defer></script>
     <script src="./scripts/main.js" defer></script>
   </head>
   <body>
@@ -55,5 +56,11 @@
       <a class="site-header__nav-link" slot="about" role="link" aria-disabled="true">About</a>
       <a class="site-header__nav-link" slot="contact" role="link" aria-disabled="true">Contact</a>
     </site-header>
+    <main class="site-main" aria-label="Page content"></main>
+    <site-footer>
+      <a class="site-footer__nav-link" slot="work" role="link" aria-disabled="true">Work</a>
+      <a class="site-footer__nav-link" slot="about" role="link" aria-disabled="true">About</a>
+      <a class="site-footer__nav-link" slot="contact" role="link" aria-disabled="true">Contact</a>
+    </site-footer>
   </body>
 </html>

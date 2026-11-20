@@ -14,6 +14,7 @@ class SiteHeader extends HTMLElement {
       <link rel="stylesheet" href="./styles/reset.css" />
       <link rel="stylesheet" href="./styles/site-header.css" />
       <header class="site-header">
+        <div class="site-header__container">
         <span class="site-header__brand">NICHOLASBYDESIGN</span>
         <nav class="site-header__nav" aria-label="Main navigation">
           <slot name="work"></slot>
@@ -39,6 +40,7 @@ class SiteHeader extends HTMLElement {
               <path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" />
             </svg>
           </button>
+        </div>
         </div>
       </header>
     `;
