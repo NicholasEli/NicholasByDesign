@@ -1,3 +1,10 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "npm run build"
-  publish = ".next"
+  publish = "dist"
+
+[[redirects]]
+  from = "/home-page"
+  to = "/"
+  status = 301

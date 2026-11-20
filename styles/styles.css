@@ -1,0 +1,89 @@
+/**
+ * V2 font and palette foundation extracted from https://miguelrecio.es/.
+ * Presentation styles will be built by hand on this blank canvas.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&family=La+Belle+Aurore&family=Plus+Jakarta+Sans:wght@200..800&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=switzer@500,600&display=swap');
+
+:root {
+  color-scheme: light;
+
+  /* Reference palette; the emphasis token below uses the v2 brand purple. */
+  --infra: #ff3a3a;
+  --ink: #161618;
+  --graphite: #222225;
+  --graphite-mut: #a9adba;
+  --ok: #1db954;
+  --paper-bg: #edeef1;
+  --paper-fg: #161618;
+  --paper-mut: #5b6074;
+  --paper-ln: #16161829;
+  --paper2-bg: #dfe1e6;
+  --paper2-mut: #4f5468;
+  --paper-lt-bg: #f4f5f7;
+  --ink-bg: #161618;
+  --ink-fg: #edeef1;
+  --ink-mut: #a2a6b4;
+  --ink-ln: #edeef12e;
+  --alt-bg: var(--paper-lt-bg);
+
+  --bg: var(--paper-bg);
+  --fg: var(--paper-fg);
+  --mut: var(--paper-mut);
+  --ln: var(--paper-ln);
+  --ring: var(--paper-fg);
+  --em: #8e44ad;
+  --card: var(--paper2-bg);
+
+  /* Preserve the existing font variables, with reference fonts in their roles. */
+  --font-anton: 'Anton';
+  --font-plus-jakarta-sans: 'Plus Jakarta Sans';
+  --font-inter: 'Inter';
+  --font-jetbrains-mono: 'JetBrains Mono';
+  --font-la-belle-aurore: 'La Belle Aurore';
+  --font-headline: var(--font-anton), 'Anton', Impact, sans-serif;
+  --font-body: 'Switzer', var(--font-inter), 'Inter', sans-serif;
+  --font-label: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+  --font-handwritten: var(--font-la-belle-aurore), 'La Belle Aurore', cursive;
+
+  --font-size-section-body: clamp(1rem, 2.5vw, 1.5rem);
+  --font-weight-section-body: 300;
+  --line-height-section-body: 1.55;
+  --font-size-body: 1rem;
+  --font-size-label: 0.875rem;
+  --font-size-h1: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  --font-size-h2: clamp(2rem, 1.25rem + 3vw, 3.5rem);
+  --font-size-h3: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+  --font-size-h4: 1.5rem;
+  --font-size-h5: 1.25rem;
+  --font-size-h6: 1rem;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --font-size-section-body: clamp(1rem, 1vw, 1.75rem);
+  }
+}
+
+/* Retain the reference dark palette as opt-in tokens for future use. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper-bg: #161618;
+  --paper-fg: #e8e9ec;
+  --paper-mut: #a2a6b4;
+  --paper-ln: #e8e9ec29;
+  --paper2-bg: #1e1e21;
+  --paper2-mut: #a9adba;
+  --paper-lt-bg: #1b1b1e;
+  --ink-bg: #0c0c0e;
+  --ink-fg: #e8e9ec;
+  --ink-mut: #a2a6b4;
+  --ink-ln: #e8e9ec26;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--fg);
+  background: var(--bg);
+}

@@ -1,8 +1,6 @@
 # dev
 .netlify/
-.next/
-out/
-*.tsbuildinfo
+dist/
 .yarn/
 !.yarn/releases
 .vscode/*

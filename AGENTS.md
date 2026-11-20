@@ -3,35 +3,27 @@
 ## General
 
 - Read `README.md` before making changes and update it when behavior or setup changes.
-- Default to JavaScript for new standalone code. Preserve this project's existing TypeScript and TSX source files and generated Prismic types.
-- Use `snake_case` for application variables and helper functions. Use PascalCase for React components, classes, and TypeScript types.
-- Preserve framework-required exports and signatures, external API property names, and generated-code contracts. Alias camelCase props to snake_case locals when destructuring.
+- Use plain HTML, CSS, and JavaScript. Keep the site framework-free.
+- Use `snake_case` for application variables and helper functions. Use PascalCase for components and classes.
+- Preserve external API property names and library-required signatures.
 - Add file-level JSDoc to every maintained JavaScript/TypeScript source file and JSDoc to every function. JSON, Markdown, tool-owned declarations, and generated files are exempt.
 - Pass function parameters as an object. Framework handlers, callbacks, and library-required signatures are exempt.
 - Prefer early returns or separate `if` statements over `else` and `else if`.
 - Do not nest ternary operators. Each ternary must have only two outcomes.
-- Use explicit return values. Use `null` for an intentional empty value and an empty fragment for intentionally empty JSX, except where a framework requires another return contract.
+- Use explicit return values. Use `null` for an intentional empty value, except where a library requires another return contract.
 - Preserve existing environment URLs, connection settings, and commented environment alternatives unless the user requests changing them.
 
 ## Import Order
 
 Separate applicable import groups with a blank line:
 
-1. React
-2. Third-party packages, including Next.js and Prismic
+1. Node.js built-ins for development tools
+2. Third-party packages
 3. Components
 4. Data
 5. API
 6. Helpers, with `theme_variables` last when present
 7. Styles
-
-Use type-only imports for TypeScript types. Preserve directive placement such as `'use client'` before imports.
-
-## React Structure and State
-
-- Keep supporting functions inside their component by default. Extract them when shared, needed for memoization/performance, or when separation is necessary.
-- Keep state values in snake_case and React setters in the `setState` convention, following the Local Legends `[set_state, setState] = useState(...)` naming pattern.
-- Pass component props as an object.
 
 ## CSS / Styling
 
@@ -58,17 +50,6 @@ Use type-only imports for TypeScript types. Preserve directive placement such as
 
 - Use the checked-in Prettier and EditorConfig settings: 100-column width, two spaces, single quotes, no trailing commas, semicolons, and parenthesized arrow parameters.
 - Run `npm run format` to format maintained files and `npm run format:check` to check them. VS Code format-on-save is configured in `.vscode/settings.json`.
-- Infer the parser from each file so TSX, JSON, and Markdown use their correct parsers; do not globally force Babel.
-- Do not manually edit Prismic model JSON, generated slice indexes, generated declarations, or Next.js-owned declaration files. Use the Prismic CLI for model changes and generation.
-- Follow `.prettierignore` so formatting does not rewrite generated files or Prismic models.
-- Run `npm run typecheck` and `npm run build` for source changes that affect compilation or rendering.
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+- Infer the parser from each file so HTML, JavaScript, JSON, and Markdown use their correct parsers; do not globally force Babel.
+- Follow `.prettierignore` so formatting does not rewrite dependencies, build output, or lockfiles.
+- Run `npm run check` and `npm run build` for source changes.
