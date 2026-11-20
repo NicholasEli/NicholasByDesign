@@ -1,12 +1,12 @@
 # NicholasByDesign
 
-A framework-free site using plain HTML, CSS, and JavaScript. The page contains a display-only header and footer surrounding a blank canvas for a handcrafted v2.
+A framework-free site using plain HTML, CSS, and JavaScript. The page contains display-only header, hero, and footer components for a handcrafted v2.
 
 ## V2 starting point
 
-The main page content remains blank between the header and footer while a handcrafted v2 is developed. The previous
+The homepage now includes a static e-commerce introduction between the header and footer. The previous
 hero, navigation, footer, wireframe, contact form, section markup, animations, and
-presentation styles have been removed. The header and footer follow the reference; other sections have not been recreated.
+presentation styles have been removed. The header, hero, and footer follow the reference; other sections have not been recreated.
 
 The visual foundation comes from [Miguel Recio](https://miguelrecio.es/).
 `styles/styles.css` contains the extracted light and dark palette tokens, the theme
@@ -53,6 +53,8 @@ Fontshare CSS API; Inter is its fallback.
 - `scripts/main.js`: Browser JavaScript entry point, ready for future interactions.
 - `components/site-header.js`: Native header web component with an open Shadow DOM.
 - `styles/site-header.css`: Responsive BEM styling for the header.
+- `components/site-hero.js`: Static introduction without slots or interactions.
+- `styles/site-hero.css`: Responsive hero composition using shared typography tokens.
 - `components/site-footer.js`: Native footer web component with an open Shadow DOM.
 - `styles/site-footer.css`: Dark contact row and slotted footer navigation.
 - `public/`: Icons, social preview image, crawler files, and other static assets.
@@ -73,12 +75,39 @@ or persistent state. The theme control is always the rightmost element.
 
 The availability badge appears above 768px. Navigation replaces the disabled
 Menu control above 1200px. The fixed header is 4rem tall on smaller screens and
-5.5rem above 1200px. The main content remains empty.
+5.5rem above 1200px. The hero accounts for this fixed header height.
 
 A deferred classic script registers the component before the browser entry point.
 The Shadow DOM loads the shared reset and header stylesheet; fonts and palette
 variables inherit from the document. This also supports opening `index.html`
 directly without a module server.
+
+## Hero component
+
+`<site-hero>` has an open Shadow DOM and no slots. Its internal content is the
+headline **Development that delivers E-Commerce.**, the supplied e-commerce
+paragraph, a local portrait placeholder, a disabled **Let’s talk** button, and a
+static CAPiTA Snowboards / “Stay Bad Ass” brand block. It has no animations,
+transitions, image rotation, active links, event handlers, or booking functionality.
+The audit link and booking-duration copy are omitted. The identity line includes
+a muted square; the disabled CTA includes a circular arrow icon. Hero supporting
+copy uses the base body size and Switzer medium weight rather than the larger
+section-body scale.
+
+The mobile reading order is headline/identity, paragraph/button, portrait, and
+brand block. Above 768px, the headline sits beside the portrait with supporting
+content below. Above 1200px, the headline sits beside the portrait/copy columns.
+CSS Grid handles this staggered composition; sizes use the shared typography,
+quarter-rem increments, and selector-local breakpoints. Content caps at 100rem.
+
+`public/hero-placeholder.svg` is a neutral 4:5 placeholder, not a real portrait.
+`public/capita-skull-logo.jpg` is the static skull logo downloaded from the
+[supplied Pinterest pin](https://in.pinterest.com/pin/capita-snowboards-skull-logo-png-vector--330029478964293132/). It is displayed as a
+brand block, not a testimonial or endorsement. The skull is displayed at 3rem
+without a tile, using multiply blending to visually remove its white JPEG ground
+on the paper surface. A 1px muted divider matches the reference, as a documented
+optical exception to the quarter-rem sizing rule. Both images are served locally.
+Edit hero content directly in its component; no attributes or slots are exposed.
 
 ## Footer component
 

@@ -33,6 +33,7 @@ Separate applicable import groups with a blank line:
 - Use a 16px reference scale (`1rem = 16px` at the browser's default font size). Keep the root font size at 100% to respect browser preferences.
 - Use rem lengths in multiples of `0.25rem` for typography, spacing, dimensions, offsets, borders, and effects; zero is allowed. Use percentages for proportional sizing and viewport units only for full-viewport sizing. Unitless ratios, font weights, SVG geometry/strokes, and color values are not spacing lengths.
 - Do not use `clamp()` or viewport-based fluid typography/spacing. Change fixed rem values at explicit breakpoints.
+- Optical hairline dividers may use `1px` when explicitly requested to match the reference; document the exception beside the declaration. Keep other layout and typography lengths on the quarter-rem scale.
 - Base styles cover the smallest screens (including 0–320px) and continue until overridden. Prefer only `@media (width > 37.5rem)` (600px), `(width > 48rem)` (768px), and `(width > 75rem)` (1200px). Use additional thresholds at 30rem (480px), 60rem (960px), or 100rem (1600px) only when the layout requires them. Do not add empty or unnecessary breakpoints.
 - Cap shared content containers at `100rem` (1600px), center them, and keep header/footer backgrounds full-width.
 - Reserve `max-width` media queries for a specific bounded or small-screen-only exception, and document why a mobile-first override cannot express it cleanly.

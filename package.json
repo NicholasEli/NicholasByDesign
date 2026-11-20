@@ -5,7 +5,7 @@
     "dev": "node tools/serve.js",
     "start": "node tools/serve.js",
     "build": "node tools/build.js",
-    "check": "node --check components/site-header.js && node --check components/site-footer.js && node --check scripts/main.js && node --check tools/build.js && node --check tools/serve.js",
+    "check": "node --check components/site-header.js && node --check components/site-hero.js && node --check components/site-footer.js && node --check scripts/main.js && node --check tools/build.js && node --check tools/serve.js",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
