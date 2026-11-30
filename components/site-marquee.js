@@ -42,7 +42,7 @@ class SiteMarquee extends HTMLElement {
 
     const shadow_root = this.shadowRoot || this.attachShadow({ mode: 'open' });
 
-    let spacer = '<span>*</span></li>';
+    let spacer = '<span>*</span>';
     if (reverse)
       spacer =
         '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" fill="currentColor"></rect></svg>';
@@ -52,6 +52,8 @@ class SiteMarquee extends HTMLElement {
       <section class="site-marquee${reverse ? ' site-marquee--reverse' : ''}">
         <ul class="site-marquee__list" role="list">
           ${items.map((item) => `<li>${item} ${spacer}</li>`).join('')}
+        </ul>
+        <ul class="site-marquee__list" role="list" aria-hidden="true">
           ${items.map((item) => `<li>${item} ${spacer}</li>`).join('')}
         </ul>
       </section>

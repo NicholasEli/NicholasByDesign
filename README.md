@@ -115,7 +115,10 @@ Edit hero content directly in its component; no attributes or slots are exposed.
 labels inside its Shadow DOM and updates when the `items` attribute changes.
 Empty entries are omitted. All marquee styles live in `styles/site-marquee.css`.
 Each list item uses flexbox with a CSS-adjusted `*` separator inside a span.
-The labels are repeated for the scrolling animation. Add the boolean `reverse`
+Two matching lists, each at least as wide as the marquee, scroll by one list
+width plus the gap for a continuous loop. The duplicate is hidden from assistive
+technology. Reverse playback starts with the preceding copy offscreen to the
+left so movement does not reveal an empty leading area. Add the boolean `reverse`
 attribute to apply the reverse animation and alternate colors, for example
 `<site-marquee items="Brands,Shopify,Small Business" reverse></site-marquee>`.
 Remove the attribute to disable reverse; its presence enables it regardless of

@@ -4,13 +4,18 @@
 
 .site-marquee {
   width: 100%;
+  display: flex;
+  gap: 1rem;
   padding: 1rem 0;
   background-color: #000;
   overflow: hidden;
 }
 
 .site-marquee__list {
+  min-width: 100%;
   display: flex;
+  flex-shrink: 0;
+  justify-content: space-around;
   gap: 1rem;
   margin: 0;
   padding: 0;
@@ -60,14 +65,5 @@
 }
 
 .site-marquee.site-marquee--reverse .site-marquee__list {
-  animation: reverse-scroll 10s linear infinite;
-}
-
-@keyframes reverse-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(100% - 1rem));
-  }
+  animation-direction: reverse;
 }
