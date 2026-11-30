@@ -97,7 +97,7 @@ section-body scale.
 The mobile reading order is headline/identity, paragraph/button, portrait, and
 brand block. Above 768px, the headline sits beside the portrait with supporting
 content below. Above 1200px, the headline sits beside the portrait/copy columns.
-CSS Grid handles this staggered composition; sizes use the shared typography,
+Nested flex containers, wrapping, and responsive ordering handle this composition; sizes use the shared typography,
 quarter-rem increments, and selector-local breakpoints. Content caps at 100rem.
 
 `public/hero-placeholder.svg` is a neutral 4:5 placeholder, not a real portrait.
@@ -108,6 +108,18 @@ without a tile, using multiply blending to visually remove its white JPEG ground
 on the paper surface. A 1px muted divider matches the reference, as a documented
 optical exception to the quarter-rem sizing rule. Both images are served locally.
 Edit hero content directly in its component; no attributes or slots are exposed.
+
+## Marquee component
+
+`<site-marquee items="Development,E-Commerce,UI/UX">` renders comma-separated
+labels inside its Shadow DOM and updates when the `items` attribute changes.
+Empty entries are omitted. All marquee styles live in `styles/site-marquee.css`.
+Each list item uses flexbox with a CSS-adjusted `*` separator inside a span.
+The labels are repeated for the scrolling animation. Add the boolean `reverse`
+attribute to apply the reverse animation and alternate colors, for example
+`<site-marquee items="Brands,Shopify,Small Business" reverse></site-marquee>`.
+Remove the attribute to disable reverse; its presence enables it regardless of
+its string value. Both attributes can be updated after mounting.
 
 ## Footer component
 
@@ -177,6 +189,7 @@ CMS connection, or client framework is required.
 
 Follow `AGENTS.md`: JavaScript with file/function JSDoc, snake_case locals, object
 parameters, BEM classes, mobile-first CSS, and the prescribed CSS property order.
+Use flexbox for all page and component layouts; do not use CSS Grid.
 Place each selector’s media queries immediately below its base rule in ascending
 breakpoint order; do not group unrelated selectors into shared breakpoint blocks.
 Use a 16px reference scale with a 100% root font size. CSS lengths use multiples

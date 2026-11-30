@@ -1,0 +1,73 @@
+:host {
+  display: block;
+}
+
+.site-marquee {
+  width: 100%;
+  padding: 1rem 0;
+  background-color: #000;
+  overflow: hidden;
+}
+
+.site-marquee__list {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: scroll 10s linear infinite;
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - 1rem));
+  }
+}
+
+.site-marquee li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: #fff;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.site-marquee li span,
+.site-marquee li svg {
+  transform: translateY(0.5rem);
+  line-height: 1;
+  color: var(--em);
+  font-size: 3.5rem;
+}
+
+.site-marquee li svg {
+  width: 2rem;
+  height: 2rem;
+  transform: none;
+}
+
+.site-marquee.site-marquee--reverse {
+  background: transparent;
+}
+
+.site-marquee.site-marquee--reverse li {
+  color: #000;
+}
+
+.site-marquee.site-marquee--reverse .site-marquee__list {
+  animation: reverse-scroll 10s linear infinite;
+}
+
+@keyframes reverse-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100% - 1rem));
+  }
+}

@@ -11,7 +11,6 @@ class SiteFooter extends HTMLElement {
 
     const shadow_root = this.attachShadow({ mode: 'open' });
     shadow_root.innerHTML = `
-      <link rel="stylesheet" href="./styles/reset.css" />
       <link rel="stylesheet" href="./styles/site-footer.css" />
       <footer class="site-footer">
         <div class="site-footer__container">

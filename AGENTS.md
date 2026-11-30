@@ -42,7 +42,7 @@ Separate applicable import groups with a blank line:
   1. `width` / `height`
   2. Positioning, including `position`, `top`, `right`, `bottom`, `left`, and `z-index`
   3. `transform`
-  4. Display and layout, preferring flexbox where practical
+  4. Display and layout using flexbox
   5. `margin` / `padding`
   6. Font and text styles
   7. Background styles
@@ -50,7 +50,7 @@ Separate applicable import groups with a blank line:
   9. `transition`
   10. `animation`
 - Place each selector’s media queries immediately after its base rule, before the next selector. Keep breakpoints in ascending order within that selector’s group. Do not combine unrelated selectors into shared breakpoint blocks at the end of a stylesheet.
-- Prefer flexbox unless another layout pattern is clearly better suited.
+- Use flexbox for page and component layouts. Do not use CSS Grid (`display: grid`, `inline-grid`, or `grid-*` properties). Use nested flex containers, wrapping, and responsive ordering for multi-column compositions.
 
 ## Formatting and Generated Files
 

@@ -11,7 +11,6 @@ class SiteHeader extends HTMLElement {
 
     const shadow_root = this.attachShadow({ mode: 'open' });
     shadow_root.innerHTML = `
-      <link rel="stylesheet" href="./styles/reset.css" />
       <link rel="stylesheet" href="./styles/site-header.css" />
       <header class="site-header">
         <div class="site-header__container">
