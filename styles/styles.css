@@ -9,23 +9,24 @@
   color-scheme: light;
 
   /* Reference palette; the emphasis token below uses the v2 brand purple. */
-  --infra: #ff3a3a;
-  --ink: #161618;
-  --graphite: #222225;
+  --alt-bg: var(--paper-lt-bg);
+  --border-color: #16161829;
   --graphite-mut: #a9adba;
+  --graphite: #222225;
+  --infra: #ff3a3a;
+  --ink-bg: #161618;
+  --ink-fg: #edeef1;
+  --ink-ln: #edeef12e;
+  --ink-mut: #a2a6b4;
+  --ink: #161618;
   --ok: #1db954;
   --paper-bg: #edeef1;
   --paper-fg: #161618;
-  --paper-mut: #5b6074;
   --paper-ln: #16161829;
+  --paper-lt-bg: #f4f5f7;
+  --paper-mut: #5b6074;
   --paper2-bg: #dfe1e6;
   --paper2-mut: #4f5468;
-  --paper-lt-bg: #f4f5f7;
-  --ink-bg: #161618;
-  --ink-fg: #edeef1;
-  --ink-mut: #a2a6b4;
-  --ink-ln: #edeef12e;
-  --alt-bg: var(--paper-lt-bg);
 
   --bg: var(--paper-bg);
   --fg: var(--paper-fg);
@@ -42,12 +43,12 @@
   --font-jetbrains-mono: 'JetBrains Mono';
   --font-la-belle-aurore: 'La Belle Aurore';
   --font-headline: var(--font-anton), 'Anton', Impact, sans-serif;
-  --font-body: 'Switzer', var(--font-inter), 'Inter', sans-serif;
+  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-label: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
   --font-handwritten: var(--font-la-belle-aurore), 'La Belle Aurore', cursive;
 
   --font-size-section-body: 1rem;
-  --font-weight-section-body: 300;
+  --font-weight-section-body: 400;
   --line-height-section-body: 1.5;
   --font-size-body: 1rem;
   --font-size-label: 0.75rem;
@@ -59,9 +60,15 @@
   --font-size-h6: 1rem;
 }
 
+@media (width > 768px) {
+  :root {
+    --font-size-body: 1.1rem;
+  }
+}
+
 @media (width > 1200px) {
   :root {
-    --font-size-section-body: 1.75rem;
+    --font-size-section-body: 1.1rem;
     --font-size-h1: 5rem;
     --font-size-h2: 3.5rem;
     --font-size-h3: 2.25rem;
@@ -96,6 +103,13 @@ body {
 .site-main {
   min-height: 4rem;
   flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 100rem;
+  padding: 0 1rem;
+  margin: 0 auto;
 }
 
 @media (width > 1200px) {

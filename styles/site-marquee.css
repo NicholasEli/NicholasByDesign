@@ -39,7 +39,7 @@
   text-transform: uppercase;
   line-height: 1;
   color: #fff;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-size: clamp(1.25rem, 2vw, 1.1rem);
 }
 
 .site-marquee li span,

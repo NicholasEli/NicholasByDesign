@@ -46,11 +46,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="./styles/reset.css" />
     <link rel="stylesheet" href="./styles/styles.css" />
-    <script src="./components/site-header.js" defer></script>
-    <script src="./components/site-hero.js" defer></script>
-    <script src="./components/site-marquee.js" defer></script>
-    <script src="./components/site-footer.js" defer></script>
-    <script src="./scripts/main.js" defer></script>
+    <link rel="stylesheet" href="./styles/site-header.css" />
+    <link rel="stylesheet" href="./styles/site-hero.css" />
+    <link rel="stylesheet" href="./styles/site-selected-work.css" />
   </head>
   <body>
     <site-header>
@@ -61,17 +59,26 @@
     <main class="site-main" aria-label="Page content">
       <site-hero></site-hero>
       <site-marquee
-        items="Development,E-Commerce,UI/UX,Process Improvement,Service Intergration"
+        items="Web Development,E-Commerce,UI/UX,Process Improvement,iOS Applications"
       ></site-marquee>
       <site-marquee
         items="Brands,Shopify,Small Business,Non Profit,Start Ups"
         reverse="true"
       ></site-marquee>
+      <site-selected-work></site-selected-work>
     </main>
     <site-footer>
       <a class="site-footer__nav-link" slot="work" role="link" aria-disabled="true">Work</a>
       <a class="site-footer__nav-link" slot="about" role="link" aria-disabled="true">About</a>
       <a class="site-footer__nav-link" slot="contact" role="link" aria-disabled="true">Contact</a>
     </site-footer>
+
+    <script src="./scripts/helpers.js" type="module"></script>
+    <script src="./components/site-header.js" type="module"></script>
+    <script src="./components/site-hero.js"></script>
+    <script src="./components/site-marquee.js" type="module"></script>
+    <script src="./components/site-selected-work.js" type="module"></script>
+    <script src="./components/site-footer.js" type="module"></script>
+    <script src="./scripts/main.js"></script>
   </body>
 </html>

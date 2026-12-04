@@ -2,16 +2,13 @@
  * Static e-commerce introduction with local imagery and a CAPiTA brand block.
  */
 class SiteHero extends HTMLElement {
-  /**
-   * Mount the hero once when the custom element enters the document.
-   * @returns No value, following the custom-element lifecycle contract.
-   */
   connectedCallback() {
-    if (this.shadowRoot) return;
+    this.render();
+    return;
+  }
 
-    const shadow_root = this.attachShadow({ mode: 'open' });
-    shadow_root.innerHTML = `
-      <link rel="stylesheet" href="./styles/site-hero.css" />
+  render() {
+    const html = `
       <section class="site-hero" aria-labelledby="hero-title">
         <div class="site-hero__container">
           <div class="site-hero__introduction">
@@ -48,7 +45,8 @@ class SiteHero extends HTMLElement {
         </div>
       </section>
     `;
-    return;
+
+    this.innerHTML = html;
   }
 }
 
