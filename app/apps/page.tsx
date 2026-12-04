@@ -1,0 +1,34 @@
+/**
+ * Locally maintained apps index, independent of Prismic content.
+ */
+import type { Metadata } from 'next';
+
+import AppCard from '../../components/AppCard';
+
+import { dots_app } from '../../data/apps';
+
+import styles from './apps.module.css';
+
+export const metadata: Metadata = {
+  title: 'Apps',
+  description: 'Explore apps by NicholasByDesign.',
+  alternates: { canonical: '/apps' }
+};
+
+/**
+ * Render the apps index with reusable cards linking to local detail pages.
+ * @returns The local apps landing page.
+ */
+export default function AppsPage() {
+  return (
+    <main className={`section-shell ${styles['apps-page']}`}>
+      <div className="section-shell__container">
+        <h1>Apps</h1>
+        <p className="section-shell__description">Explore apps by NicholasByDesign.</p>
+        <div className={styles['apps-page__cards']}>
+          <AppCard {...dots_app} />
+        </div>
+      </div>
+    </main>
+  );
+}

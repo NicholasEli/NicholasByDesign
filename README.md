@@ -91,11 +91,35 @@ Next.js uses this directory to decide which code runs for each URL.
 - `app/page.tsx`: Handles `/`, fetches content from Prismic, and passes it to the HomePage component.
 - `app/layout.tsx`: Provides the shared HTML document, global navigation rail, metadata, and Prismic preview toolbar.
 - `app/home-page/page.tsx`: Redirects `/home-page` to `/`.
+- `app/apps/page.tsx`: Renders the local `/apps` index with reusable app cards.
+- `app/apps/dots/page.tsx`: Renders the Dots overview, support link, and privacy policy.
 - `app/slice-simulator/page.tsx`: Renders slices in isolation for Prismic's live previews.
 - `app/api/`: Contains server endpoints for entering/exiting previews and revalidating cached content.
 
 Add a folder with a `page.tsx` file to create another page route. For example,
 `app/about/page.tsx` would handle `/about`.
+
+`/apps` and `/apps/dots` are statically rendered routes maintained in React,
+with no Prismic content queries or documents required. They inherit the shared
+site layout, fonts, navigation, and preview toolbar. Their shared layout styles
+live in `app/apps/apps.module.css`.
+
+`components/AppCard.jsx` accepts `name`, `description`, `href`, `icon_src`,
+`icon_alt`, and `platform` as props. Each card has one accessible link to its
+detail page. `data/apps.js` shares the Dots identity and description between the
+index and detail page. The supplied Dots logo is copied into
+`public/apps/dots/logo.png` and displayed on a light surface; builds do not depend
+on the neighboring Dots project.
+
+The Dots page describes clusters, dot details and checklists, resource assignments,
+and product/collection admin blocks. **Contact support** links to the homepage
+form at `/#contact`. Pricing and installation links are intentionally omitted.
+The public privacy policy is at `/apps/dots#privacy-policy` for use in Shopify's
+submission form. It documents Shopify metafield storage, transient authentication
+and subscription checks, provider logs, retention, support email, and privacy
+requests. Its effective date is maintained explicitly; update the policy when
+the app's actual data practices change. These pages do not submit the app to
+Shopify or replace Shopify's review.
 
 ### `components/` — reusable React presentation
 
@@ -191,7 +215,7 @@ profiles, and actual Prismic publication date. This follows Google's
 After deployment, check the public URL with Google's
 [Rich Results Test](https://search.google.com/test/rich-results).
 
-`/sitemap.xml` lists the canonical homepage. `/robots.txt` points to the sitemap
+`/sitemap.xml` lists the canonical homepage, `/apps`, and `/apps/dots`. `/robots.txt` points to the sitemap
 and excludes API endpoints from crawling. The slice simulator and Prismic draft
 previews set `noindex, nofollow`. Keywords are included as requested; Google
 [does not use the keywords meta tag for indexing or ranking](https://developers.google.com/search/docs/crawling-indexing/special-tags).

@@ -1,0 +1,65 @@
+.app-card {
+  max-width: 36rem;
+  min-width: 0;
+  display: flex;
+  flex: 1 1 24rem;
+}
+
+.app-card__link {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-section-border);
+  border-radius: 1.25rem;
+  text-decoration: none;
+  color: var(--color-text);
+  background-color: var(--color-section-card);
+}
+
+.app-card__link:hover,
+.app-card__link:focus-visible {
+  border-color: var(--color-neon-cyan);
+  color: var(--color-text);
+}
+
+.app-card__artwork {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 1rem 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 0.75rem;
+  background-color: #fff;
+}
+
+.app-card__logo {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 801 / 283;
+}
+
+.app-card__logo img {
+  object-fit: contain;
+}
+
+.app-card__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.app-card__description {
+  margin-bottom: 2rem;
+}
+
+.app-card__action {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+  font-family: var(--font-label);
+  font-size: var(--font-size-label);
+  color: var(--color-neon-cyan);
+}
