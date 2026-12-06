@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url.href },
     { url: new URL('/apps', site.url).href },
-    { url: new URL('/apps/dots', site.url).href }
+    { url: new URL('/apps/dots', site.url).href },
+    { url: new URL('/apps/links', site.url).href }
   ];
 }

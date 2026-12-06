@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 
 import AppCard from '../../components/AppCard';
 
-import { dots_app } from '../../data/apps';
+import { dots_app, links_app } from '../../data/apps';
 
 import styles from './apps.module.css';
 
@@ -27,6 +27,7 @@ export default function AppsPage() {
         <p className="section-shell__description">Explore apps by NicholasByDesign.</p>
         <div className={styles['apps-page__cards']}>
           <AppCard {...dots_app} />
+          <AppCard {...links_app} />
         </div>
       </div>
     </main>

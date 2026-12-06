@@ -93,21 +93,22 @@ Next.js uses this directory to decide which code runs for each URL.
 - `app/home-page/page.tsx`: Redirects `/home-page` to `/`.
 - `app/apps/page.tsx`: Renders the local `/apps` index with reusable app cards.
 - `app/apps/dots/page.tsx`: Renders the Dots overview, support link, and privacy policy.
+- `app/apps/links/page.tsx`: Renders the Links overview, support link, and privacy policy.
 - `app/slice-simulator/page.tsx`: Renders slices in isolation for Prismic's live previews.
 - `app/api/`: Contains server endpoints for entering/exiting previews and revalidating cached content.
 
 Add a folder with a `page.tsx` file to create another page route. For example,
 `app/about/page.tsx` would handle `/about`.
 
-`/apps` and `/apps/dots` are statically rendered routes maintained in React,
+`/apps`, `/apps/dots`, and `/apps/links` are statically rendered routes maintained in React,
 with no Prismic content queries or documents required. They inherit the shared
 site layout, fonts, navigation, and preview toolbar. Their shared layout styles
 live in `app/apps/apps.module.css`.
 
 `components/AppCard.jsx` accepts `name`, `description`, `href`, `icon_src`,
 `icon_alt`, and `platform` as props. Each card has one accessible link to its
-detail page. `data/apps.js` shares the Dots identity and description between the
-index and detail page. The supplied Dots logo is copied into
+detail page. `data/apps.js` shares each app’s identity and description between the
+index and detail pages. The supplied Dots logo is copied into
 `public/apps/dots/logo.png` and displayed on a light surface; builds do not depend
 on the neighboring Dots project.
 
@@ -120,6 +121,16 @@ and subscription checks, provider logs, retention, support email, and privacy
 requests. Its effective date is maintained explicitly; update the policy when
 the app's actual data practices change. These pages do not submit the app to
 Shopify or replace Shopify's review.
+
+Links uses the same app card, detail-page layout, and privacy-policy section
+structure as Dots. Its logo is copied into `public/apps/links/logo.png`, so the
+site build does not depend on the neighboring Links project. `/apps/links`
+describes team profiles, search and tags, authorized administration, and the
+read-only POS directory. `/apps/links#privacy-policy` documents saved profile
+fields, shop-user and POS access, transient authentication/subscription checks,
+optional Google photo import, Shopify storage, hosting providers, retention,
+and support. Its initial effective date is December 5, 2026. The sitemap includes
+both app detail pages.
 
 ### `components/` — reusable React presentation
 
