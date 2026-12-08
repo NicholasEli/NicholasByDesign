@@ -9,10 +9,14 @@ import { dots_app } from '../../../data/apps';
 
 import styles from '../apps.module.css';
 
+/** Set a public image URL or /public-relative path to enable the shared-link preview. */
+const preview_image: string | null = null;
+
 export const metadata: Metadata = {
   title: 'Dots',
   description: dots_app.description,
-  alternates: { canonical: dots_app.href }
+  alternates: { canonical: dots_app.href },
+  openGraph: preview_image ? { images: [preview_image] } : null
 };
 
 /**

@@ -231,6 +231,12 @@ and excludes API endpoints from crawling. The slice simulator and Prismic draft
 previews set `noindex, nofollow`. Keywords are included as requested; Google
 [does not use the keywords meta tag for indexing or ranking](https://developers.google.com/search/docs/crawling-indexing/special-tags).
 
+App-page preview images are configured with `preview_image` near the top of
+`app/apps/page.tsx`, `app/apps/dots/page.tsx`, and `app/apps/links/page.tsx`.
+Each defaults to `null`, which leaves Open Graph metadata unset. Replace `null`
+with a public image URL or a path such as `/apps/links/preview.png` (for a file
+in `public/apps/links/preview.png`) to emit the Open Graph preview image.
+
 ## Fixed homepage hero
 
 `components/HomeHero.tsx` renders the homepage introduction before the Slice Zone.
