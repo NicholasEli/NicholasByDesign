@@ -233,9 +233,10 @@ previews set `noindex, nofollow`. Keywords are included as requested; Google
 
 App-page preview images are configured with `preview_image` near the top of
 `app/apps/page.tsx`, `app/apps/dots/page.tsx`, and `app/apps/links/page.tsx`.
-Each defaults to `null`, which leaves Open Graph metadata unset. Replace `null`
-with a public image URL or a path such as `/apps/links/preview.png` (for a file
-in `public/apps/links/preview.png`) to emit the Open Graph preview image.
+Each uses its corresponding `preview-image.png` in `public/apps/`,
+`public/apps/dots/`, or `public/apps/links/`. Replace the path with another public
+image URL or public-relative path to change the Open Graph preview image. Set it
+to `null` to leave Open Graph metadata unset.
 
 ## Fixed homepage hero
 

@@ -10,7 +10,7 @@ import { links_app } from '../../../data/apps';
 import styles from '../apps.module.css';
 
 /** Set a public image URL or /public-relative path to enable the shared-link preview. */
-const preview_image: string | null = null;
+const preview_image: string | null = '/apps/links/preview-image.png';
 
 export const metadata: Metadata = {
   title: 'Links',
