@@ -15,9 +15,18 @@ import styles from './AppCard.module.css';
  * @param {string} props.icon_src - The local app logo path.
  * @param {string} props.icon_alt - Alternative text describing the logo.
  * @param {string} props.platform - The platform label.
+ * @param {string|null} [props.status] - Optional availability label.
  * @returns {import('react').ReactElement} A card with one link and no nested controls.
  */
-export default function AppCard({ name, description, href, icon_src, icon_alt, platform }) {
+export default function AppCard({
+  name,
+  description,
+  href,
+  icon_src,
+  icon_alt,
+  platform,
+  status = null
+}) {
   return (
     <article className={styles['app-card']}>
       <Link className={styles['app-card__link']} href={href} aria-label={`Learn about ${name}`}>
@@ -29,6 +38,7 @@ export default function AppCard({ name, description, href, icon_src, icon_alt, p
         <div className={styles['app-card__content']}>
           <p className="section-shell__eyebrow">{platform}</p>
           <h2>{name}</h2>
+          {status ? <p className="section-shell__eyebrow">{status}</p> : <></>}
           <p className={`section-shell__description ${styles['app-card__description']}`}>
             {description}
           </p>

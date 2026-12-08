@@ -5,7 +5,7 @@ import type { Metadata } from 'next';
 
 import AppCard from '../../components/AppCard';
 
-import { dots_app, links_app } from '../../data/apps';
+import { dots_app, grids_app, happy_hour_app, links_app, local_legends_app } from '../../data/apps';
 
 import styles from './apps.module.css';
 
@@ -32,6 +32,9 @@ export default function AppsPage() {
         <div className={styles['apps-page__cards']}>
           <AppCard {...dots_app} />
           <AppCard {...links_app} />
+          <AppCard {...grids_app} />
+          <AppCard {...happy_hour_app} />
+          <AppCard {...local_legends_app} />
         </div>
       </div>
     </main>

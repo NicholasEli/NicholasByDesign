@@ -21,3 +21,42 @@ export const links_app = {
   icon_alt: 'Links logo with connected people',
   platform: 'Shopify app'
 };
+
+/** Public Grids identity shared by its coming soon card and detail page. */
+export const grids_app = {
+  name: 'Grids',
+  description:
+    'Build page layouts visually inside Shopify Admin. Arrange content blocks and nested column layouts on an editable canvas.',
+  href: '/apps/grids',
+  icon_src: '/apps/grids/preview-image.png',
+  icon_alt: 'Grids wordmark with a purple geometric G',
+  platform: 'Shopify app',
+  status: 'Coming soon'
+};
+
+/** Public Happy Hour identity shared by its coming soon card and detail page. */
+export const happy_hour_app = {
+  name: 'Happy Hour',
+  description:
+    'Take a break together in a shared pixel lounge. Choose a character, chat with your shop team, and kick a soccer ball around the room.',
+  href: '/apps/happy-hour',
+  icon_src: '/apps/happy-hour/preview-image.png',
+  icon_alt: 'Happy Hour wordmark with a smiling yellow clock',
+  platform: 'Shopify app',
+  status: 'Coming soon'
+};
+
+/** Public Local Legends identity, download destination, and existing privacy policy. */
+export const local_legends_app = {
+  name: 'Local Legends',
+  description:
+    'Connect with your skateboarding community. Play live games of S.K.A.T.E., share runs in Region Royale, and find your crew.',
+  href: '/apps/local-legends',
+  icon_src: '/apps/local-legends/logo.png',
+  icon_alt: 'Local Legends Live wordmark with a lightning bolt',
+  platform: 'iPhone app',
+  app_store_url: 'https://apps.apple.com/us/app/local-legends-skateboarding/id6754227390',
+  website_url: 'https://locallegends.live',
+  privacy_policy_url: 'https://locallegends.live/privacy-policy',
+  support_email: 'locallegendsliveapp@gmail.com'
+};

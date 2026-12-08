@@ -94,19 +94,22 @@ Next.js uses this directory to decide which code runs for each URL.
 - `app/apps/page.tsx`: Renders the local `/apps` index with reusable app cards.
 - `app/apps/dots/page.tsx`: Renders the Dots overview, support link, and privacy policy.
 - `app/apps/links/page.tsx`: Renders the Links overview, support link, and privacy policy.
+- `app/apps/grids/page.tsx`: Renders the coming soon Grids overview, support link, and privacy policy.
+- `app/apps/happy-hour/page.tsx`: Renders the coming soon Happy Hour overview, support link, and privacy policy.
+- `app/apps/local-legends/page.tsx`: Renders the Local Legends overview, Apple App Store download, support, and official privacy-policy link.
 - `app/slice-simulator/page.tsx`: Renders slices in isolation for Prismic's live previews.
 - `app/api/`: Contains server endpoints for entering/exiting previews and revalidating cached content.
 
 Add a folder with a `page.tsx` file to create another page route. For example,
 `app/about/page.tsx` would handle `/about`.
 
-`/apps`, `/apps/dots`, and `/apps/links` are statically rendered routes maintained in React,
+`/apps` and its Dots, Links, Grids, Happy Hour, and Local Legends detail pages are statically rendered routes maintained in React,
 with no Prismic content queries or documents required. They inherit the shared
 site layout, fonts, navigation, and preview toolbar. Their shared layout styles
 live in `app/apps/apps.module.css`.
 
 `components/AppCard.jsx` accepts `name`, `description`, `href`, `icon_src`,
-`icon_alt`, and `platform` as props. Each card has one accessible link to its
+`icon_alt`, `platform`, and optional `status` as props. Each card has one accessible link to its
 detail page. `data/apps.js` shares each app’s identity and description between the
 index and detail pages. The supplied Dots logo is copied into
 `public/apps/dots/logo.png` and displayed on a light surface; builds do not depend
@@ -130,7 +133,28 @@ read-only POS directory. `/apps/links#privacy-policy` documents saved profile
 fields, shop-user and POS access, transient authentication/subscription checks,
 optional Google photo import, Shopify storage, hosting providers, retention,
 and support. Its initial effective date is December 5, 2026. The sitemap includes
-both app detail pages.
+all five app detail pages.
+
+Grids and Happy Hour use the same detail-page layout, feature cards, support link,
+and privacy-policy structure. Both display **Coming soon** on their index cards
+and detail pages, with no installation or Shopify App Store links. Their supplied
+`public/apps/{app}/preview-image.png` artwork is used for the card, page header,
+and social preview. Grids describes its current visual editor and nested layouts,
+with saving, Liquid exports, and theme publishing identified as unavailable. Happy
+Hour describes its shared pixel lounge, characters, temporary chat, resource
+sharing, and soccer ball. Their privacy policies describe the current development
+versions, including in-memory Grids drafts and Happy Hour’s Ably room processing.
+Both policies initially take effect December 7, 2026; update them when the apps’
+data practices change. Builds do not depend on either neighboring project.
+
+Local Legends uses the same app-card and detail-page layout at `/apps/local-legends`.
+It describes live S.K.A.T.E., Region Royale, squads, and community discovery, and links
+to its verified Apple App Store listing (app ID `6754227390`). It is listed as an
+iPhone app without a coming soon label. Its existing privacy policy remains at
+`https://locallegends.live/privacy-policy`, with support at
+`locallegendsliveapp@gmail.com`. The wordmark and preview icon are copied into
+`public/apps/local-legends/`, so builds do not depend on the neighboring project.
+The download, website, privacy, and support destinations are kept in `data/apps.js`.
 
 ### `components/` — reusable React presentation
 
@@ -226,15 +250,15 @@ profiles, and actual Prismic publication date. This follows Google's
 After deployment, check the public URL with Google's
 [Rich Results Test](https://search.google.com/test/rich-results).
 
-`/sitemap.xml` lists the canonical homepage, `/apps`, and `/apps/dots`. `/robots.txt` points to the sitemap
+`/sitemap.xml` lists the canonical homepage, `/apps`, and all five app detail pages. `/robots.txt` points to the sitemap
 and excludes API endpoints from crawling. The slice simulator and Prismic draft
 previews set `noindex, nofollow`. Keywords are included as requested; Google
 [does not use the keywords meta tag for indexing or ranking](https://developers.google.com/search/docs/crawling-indexing/special-tags).
 
 App-page preview images are configured with `preview_image` near the top of
-`app/apps/page.tsx`, `app/apps/dots/page.tsx`, and `app/apps/links/page.tsx`.
-Each uses its corresponding `preview-image.png` in `public/apps/`,
-`public/apps/dots/`, or `public/apps/links/`. Replace the path with another public
+`app/apps/page.tsx` and each `app/apps/{app}/page.tsx`.
+Each uses its corresponding `preview-image.png` in `public/apps/` or
+`public/apps/{app}/`. Replace the path with another public
 image URL or public-relative path to change the Open Graph preview image. Set it
 to `null` to leave Open Graph metadata unset.
 
