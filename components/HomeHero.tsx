@@ -3,19 +3,13 @@
  */
 import React from 'react';
 
-import type { RichTextField } from '@prismicio/client';
-import { PrismicRichText } from '@prismicio/react';
-
 import HeroWireframe from './HeroWireframe';
-
-type HomeHeroProps = { description?: RichTextField | null };
 
 /**
  * Render the homepage's greeting, contact link, and decorative wireframe artwork.
- * @param props - The optional rich text description from the Home Page document.
  * @returns The fixed homepage hero section.
  */
-export default function HomeHero({ description }: HomeHeroProps) {
+export default function HomeHero() {
   const current_month = Number(
     new Intl.DateTimeFormat('en-US', {
       month: 'numeric',
@@ -70,15 +64,10 @@ export default function HomeHero({ description }: HomeHeroProps) {
             </p>
 
             <div className="home-hero__description">
-              <PrismicRichText
-                field={description}
-                fallback={
-                  <p>
-                    Bridging the chasm between spatial interfaces, robust full-stack engineering,
-                    and e-commerce to deploy rapid solutions at scale.
-                  </p>
-                }
-              />
+              <p>
+                Bridging the chasm between spatial interfaces, robust full-stack engineering, and
+                autonomous intelligence to deploy rapid solutions at scale.
+              </p>
             </div>
 
             <div className="home-hero__action">

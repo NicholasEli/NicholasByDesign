@@ -18,8 +18,7 @@ can allow Hero and Editorial slices, while a Blog Post type can have author
 and publication-date fields plus article slices.
 
 In this project, **Home Page** (`home_page`) is a page type. Its model lives in
-`customtypes/home_page/index.json`. Its hero is fixed in React, while its description
-is editable in Prismic.
+`customtypes/home_page/index.json`. Its hero and tagline are fixed in React.
 
 ### 2. Page documents — the actual pages
 
@@ -44,8 +43,8 @@ The fixed homepage hero is separate from this reorderable slice system.
 ### 4. Fields — the content inside pages and slices
 
 Fields hold individual values such as text, rich text, images, links, and dates.
-They can belong directly to a page or to a slice. Our Home Page has a page-level
-`hero_description` field. The greeting and other hero labels are fixed in React.
+They can belong directly to a page or to a slice. The Home Page's SEO and slice
+content are managed in Prismic; its greeting, tagline, and hero labels are fixed in React.
 
 For example, a page type configured to allow Editorial slices could contain:
 
@@ -268,10 +267,8 @@ to `null` to leave Open Graph metadata unset.
 It is fixed to the singleton Home Page and is not a reorderable slice. The existing
 `intro_hero` model is preserved independently and is not automatically inserted.
 
-To change the paragraph, open the Home Page document in Prismic, edit **Hero
-description** (`hero_description`), and publish. This field accepts one paragraph.
-An empty field displays the mockup's “Bridging the chasm…” copy. The greeting,
-role labels and “INTEGRATE ME” button are maintained in React. The availability
+The tagline, greeting, role labels and “INTEGRATE ME” button are maintained in React.
+Change the tagline in `components/HomeHero.tsx` and deploy the website to publish it. The availability
 line calculates the current quarter using `Math.ceil(current_month / 3)`, with
 the month evaluated in `America/Los_Angeles`, and displays “Ready for Q4 Direct
 Engagements”, for example. It updates on the next page request after a quarter changes.

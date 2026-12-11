@@ -22,7 +22,7 @@ export default function HomePage({ page }: { page: HomePageDocument }) {
   return (
     <>
       <main>
-        <HomeHero description={page.data.hero_description} />
+        <HomeHero />
         <SliceZone slices={page.data.slices} components={components} />
       </main>
       <SiteFooter />
