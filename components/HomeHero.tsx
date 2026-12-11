@@ -75,7 +75,7 @@ export default function HomeHero({ description }: HomeHeroProps) {
                 fallback={
                   <p>
                     Bridging the chasm between spatial interfaces, robust full-stack engineering,
-                    and autonomous intelligence to deploy rapid solutions at scale.
+                    and e-commerce to deploy rapid solutions at scale.
                   </p>
                 }
               />
