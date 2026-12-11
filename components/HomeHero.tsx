@@ -66,7 +66,7 @@ export default function HomeHero() {
             <div className="home-hero__description">
               <p>
                 Bridging the chasm between spatial interfaces, robust full-stack engineering, and
-                autonomous intelligence to deploy rapid solutions at scale.
+                e-commerce to deploy rapid solutions at scale.
               </p>
             </div>
 
