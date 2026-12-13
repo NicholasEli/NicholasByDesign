@@ -41,7 +41,7 @@ export default function HappyHourPage() {
             />
           </div>
           <div>
-            <p className="section-shell__eyebrow">{happy_hour_app.platform}</p>
+            <p className="section-shell__eyebrow">{happy_hour_app.platform} - Coming Soon</p>
             <h1>{happy_hour_app.name}</h1>
             <p className="section-shell__eyebrow">{happy_hour_app.status}</p>
             <p className="section-shell__description">{happy_hour_app.description}</p>

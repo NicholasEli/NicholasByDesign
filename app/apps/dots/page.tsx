@@ -45,6 +45,9 @@ export default function DotsPage() {
             <h1>{dots_app.name}</h1>
             <p className="section-shell__description">{dots_app.description}</p>
             <nav className={styles['apps-page__links']} aria-label="Dots information">
+              <Link href="https://apps.shopify.com/dots" target="_blank">
+                Install
+              </Link>
               <Link href="/#contact">Contact support</Link>
               <a href="#privacy-policy">Privacy policy</a>
             </nav>

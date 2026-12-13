@@ -32,6 +32,13 @@
   background-color: #fff;
 }
 
+.apps-page__brand--local-legends {
+  width: min(100%, 36rem);
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--color-neon-cyan);
+}
+
 .apps-page__logo {
   width: 100%;
   height: auto;

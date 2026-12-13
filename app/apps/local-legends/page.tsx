@@ -10,13 +10,12 @@ import { local_legends_app } from '../../../data/apps';
 import styles from '../apps.module.css';
 
 /** Public artwork used for the shared-link preview. */
-const preview_image: string | null = '/apps/local-legends/preview-image.png';
 
 export const metadata: Metadata = {
   title: 'Local Legends',
   description: local_legends_app.description,
   alternates: { canonical: local_legends_app.href },
-  openGraph: preview_image ? { images: [preview_image] } : null
+  openGraph: local_legends_app.banner_src ? { images: [local_legends_app.banner_src] } : null
 };
 
 /**
@@ -30,11 +29,13 @@ export default function LocalLegendsPage() {
         <Link href="/apps">← All apps</Link>
 
         <header className={styles['apps-page__header']}>
-          <div className={styles['apps-page__brand']}>
+          <div
+            className={`${styles['apps-page__brand']} ${styles['apps-page__brand--local-legends']}`}
+          >
             <Image
               className={styles['apps-page__logo']}
-              src={local_legends_app.icon_src}
-              alt={local_legends_app.icon_alt}
+              src={local_legends_app.banner_src}
+              alt={local_legends_app.banner_alt}
               width={1200}
               height={145}
               sizes="(min-width: 768px) 384px, 70vw"

@@ -41,7 +41,7 @@ export default function LinksPage() {
             />
           </div>
           <div>
-            <p className="section-shell__eyebrow">{links_app.platform}</p>
+            <p className="section-shell__eyebrow">{links_app.platform} - Coming Soon</p>
             <h1>{links_app.name}</h1>
             <p className="section-shell__description">{links_app.description}</p>
             <nav className={styles['apps-page__links']} aria-label="Links information">
