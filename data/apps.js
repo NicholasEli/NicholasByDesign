@@ -22,7 +22,7 @@ export const links_app = {
   platform: 'Shopify app'
 };
 
-/** Public Playbook identity and Shopify App Store destination. */
+/** Public Playbook identity, website, and Shopify App Store destination. */
 export const playbook_app = {
   name: 'Playbook',
   description:
@@ -31,6 +31,7 @@ export const playbook_app = {
   icon_src: '/apps/playbook/logo.jpg',
   icon_alt: 'Playbook app icon',
   platform: 'Shopify app',
+  website_url: 'https://playbook-app.com/',
   app_store_url: 'https://apps.shopify.com/playbook'
 };
 

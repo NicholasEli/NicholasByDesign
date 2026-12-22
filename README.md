@@ -93,7 +93,7 @@ Next.js uses this directory to decide which code runs for each URL.
 - `app/apps/page.tsx`: Renders the local `/apps` index with reusable app cards.
 - `app/apps/dots/page.tsx`: Renders the Dots overview, support link, and privacy policy.
 - `app/apps/links/page.tsx`: Renders the Links overview, support link, and privacy policy.
-- `app/apps/playbook/page.tsx`: Renders the Playbook overview and Shopify App Store link.
+- `app/apps/playbook/page.tsx`: Renders the Playbook overview, website, and Shopify App Store link.
 - `app/apps/grids/page.tsx`: Renders the coming soon Grids overview, support link, and privacy policy.
 - `app/apps/happy-hour/page.tsx`: Renders the coming soon Happy Hour overview, support link, and privacy policy.
 - `app/apps/local-legends/page.tsx`: Renders the Local Legends overview, Apple App Store download, support, and official privacy-policy link.
@@ -137,7 +137,9 @@ all six app detail pages.
 
 Playbook uses the shared app card and detail-page layout at `/apps/playbook`.
 Its copy summarizes the [Shopify App Store listing](https://apps.shopify.com/playbook),
-and its page links directly to that listing for installation and current app details.
+and its page links to the [Playbook website](https://playbook-app.com/) and
+Shopify listing for installation and current app details. Both destinations are
+stored in `data/apps.js`.
 The listing icon is stored locally at `public/apps/playbook/logo.jpg`.
 
 Grids and Happy Hour use the same detail-page layout, feature cards, support link,

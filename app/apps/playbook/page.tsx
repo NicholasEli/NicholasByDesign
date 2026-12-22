@@ -1,5 +1,5 @@
 /**
- * Playbook overview and official Shopify App Store destination.
+ * Playbook overview, website, and official Shopify App Store destination.
  */
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * Render the Playbook overview and its verified installation link.
+ * Render the Playbook overview, website, and verified installation link.
  * @returns The public Playbook page.
  */
 export default function PlaybookPage() {
@@ -42,6 +42,7 @@ export default function PlaybookPage() {
             <h1>{playbook_app.name}</h1>
             <p className="section-shell__description">{playbook_app.description}</p>
             <nav className={styles['apps-page__links']} aria-label="Playbook information">
+              <a href={playbook_app.website_url}>Visit Playbook</a>
               <a href={playbook_app.app_store_url}>View on the Shopify App Store</a>
             </nav>
           </div>
