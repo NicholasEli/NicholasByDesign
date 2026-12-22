@@ -22,6 +22,18 @@ export const links_app = {
   platform: 'Shopify app'
 };
 
+/** Public Playbook identity and Shopify App Store destination. */
+export const playbook_app = {
+  name: 'Playbook',
+  description:
+    'Keep your store’s SOPs, staff training, and checklists together in Shopify Admin and POS.',
+  href: '/apps/playbook',
+  icon_src: '/apps/playbook/logo.jpg',
+  icon_alt: 'Playbook app icon',
+  platform: 'Shopify app',
+  app_store_url: 'https://apps.shopify.com/playbook'
+};
+
 /** Public Grids identity shared by its coming soon card and detail page. */
 export const grids_app = {
   name: 'Grids',

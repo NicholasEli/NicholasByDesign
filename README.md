@@ -93,6 +93,7 @@ Next.js uses this directory to decide which code runs for each URL.
 - `app/apps/page.tsx`: Renders the local `/apps` index with reusable app cards.
 - `app/apps/dots/page.tsx`: Renders the Dots overview, support link, and privacy policy.
 - `app/apps/links/page.tsx`: Renders the Links overview, support link, and privacy policy.
+- `app/apps/playbook/page.tsx`: Renders the Playbook overview and Shopify App Store link.
 - `app/apps/grids/page.tsx`: Renders the coming soon Grids overview, support link, and privacy policy.
 - `app/apps/happy-hour/page.tsx`: Renders the coming soon Happy Hour overview, support link, and privacy policy.
 - `app/apps/local-legends/page.tsx`: Renders the Local Legends overview, Apple App Store download, support, and official privacy-policy link.
@@ -102,7 +103,7 @@ Next.js uses this directory to decide which code runs for each URL.
 Add a folder with a `page.tsx` file to create another page route. For example,
 `app/about/page.tsx` would handle `/about`.
 
-`/apps` and its Dots, Links, Grids, Happy Hour, and Local Legends detail pages are statically rendered routes maintained in React,
+`/apps` and its Dots, Links, Playbook, Grids, Happy Hour, and Local Legends detail pages are statically rendered routes maintained in React,
 with no Prismic content queries or documents required. They inherit the shared
 site layout, fonts, navigation, and preview toolbar. Their shared layout styles
 live in `app/apps/apps.module.css`.
@@ -132,7 +133,12 @@ read-only POS directory. `/apps/links#privacy-policy` documents saved profile
 fields, shop-user and POS access, transient authentication/subscription checks,
 optional Google photo import, Shopify storage, hosting providers, retention,
 and support. Its initial effective date is December 5, 2026. The sitemap includes
-all five app detail pages.
+all six app detail pages.
+
+Playbook uses the shared app card and detail-page layout at `/apps/playbook`.
+Its copy summarizes the [Shopify App Store listing](https://apps.shopify.com/playbook),
+and its page links directly to that listing for installation and current app details.
+The listing icon is stored locally at `public/apps/playbook/logo.jpg`.
 
 Grids and Happy Hour use the same detail-page layout, feature cards, support link,
 and privacy-policy structure. Both display **Coming soon** on their index cards
@@ -249,7 +255,7 @@ profiles, and actual Prismic publication date. This follows Google's
 After deployment, check the public URL with Google's
 [Rich Results Test](https://search.google.com/test/rich-results).
 
-`/sitemap.xml` lists the canonical homepage, `/apps`, and all five app detail pages. `/robots.txt` points to the sitemap
+`/sitemap.xml` lists the canonical homepage, `/apps`, and all six app detail pages. `/robots.txt` points to the sitemap
 and excludes API endpoints from crawling. The slice simulator and Prismic draft
 previews set `noindex, nofollow`. Keywords are included as requested; Google
 [does not use the keywords meta tag for indexing or ranking](https://developers.google.com/search/docs/crawling-indexing/special-tags).
